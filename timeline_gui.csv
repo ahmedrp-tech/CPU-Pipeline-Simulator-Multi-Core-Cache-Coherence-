@@ -1,0 +1,16 @@
+cycle,IF,ID,EX,MEM,WB,stall,event
+1,MOV,.,.,.,.,no,-
+2,MOV,MOV,.,.,.,no,-
+3,LOAD,MOV,MOV,.,.,no,-
+4,LOAD,LOAD,MOV,MOV,.,no,-
+5,STORE,LOAD,LOAD,MOV,MOV,no,-
+6,STORE,STORE,LOAD,LOAD,MOV,no,-
+7,ADD,STORE,STORE,LOAD,LOAD,no,-
+8,SUB,ADD,STORE,STORE,LOAD,no,-
+9,BEQ,SUB,ADD,STORE,STORE,no,-
+10,JMP,BEQ,SUB,ADD,STORE,yes,data_hazard
+11,HALT,JMP,NOP,SUB,ADD,no,-
+12,.,HALT,JMP,NOP,SUB,no,jump
+13,.,.,HALT,JMP,NOP,no,-
+14,.,.,.,HALT,JMP,no,-
+15,.,.,.,.,HALT,no,-
