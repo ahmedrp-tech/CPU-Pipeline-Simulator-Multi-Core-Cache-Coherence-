@@ -12,7 +12,7 @@ Started as a computer architecture course assignment, then extended with the cac
 - **Load-use hazards.** A dependent instruction is held and a bubble is injected, so it never reads a register the `LOAD` has not written back yet.
 - **Branch handling.** Static prediction (not taken). A taken branch flushes the younger instructions and the misprediction is counted, giving a branch-accuracy figure.
 - **Data cache.** Three presets: none, 4 lines x 4 words, 8 lines x 4 words. Write-back with write-allocate, hit and miss counters, and the resulting CPI.
-- **Multi-core.** 2 to 4 cores, each a full `PipelineCPU`, over one shared memory array, with an MSI (modified, shared, invalid) manager tracking state per core per line and printing the state table at the end of the run.
+- **Multi-core.** Several cores (the menu defaults to 2), each a full `PipelineCPU`, over one shared memory array, with an MSI (modified, shared, invalid) manager tracking state per core per line and printing the state table at the end of the run.
 - **Baseline comparison.** A non-pipelined CPU runs the same program so the CPI of the two designs can be put side by side.
 - **Experiments.** Automated CPI sweeps with and without cache, plus a small vector-accelerator cost model (`accelerator.py`: lanes and per-operation latency) used by the same experiment harness.
 - **Output.** CLI menu with 8 options, a `ttkbootstrap` GUI dashboard with a coloured timeline grid, register view and pipeline graph, CSV export of timeline and counters, and matplotlib plots.
