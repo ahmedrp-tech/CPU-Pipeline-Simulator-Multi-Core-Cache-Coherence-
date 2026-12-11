@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+timeline.csv
+performance.csv
+timeline_gui.csv
+performance_gui.csv

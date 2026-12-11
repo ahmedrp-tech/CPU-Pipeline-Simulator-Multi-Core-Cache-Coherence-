@@ -215,7 +215,7 @@ def main_menu():
     while True:
         print("\n=====================================")
         print(" CPU Pipeline Simulator - Main Menu")
-        print(" Welcome,sir <3")
+        print(" Welcome, sir.")
         print("=====================================")
         print("1) Run pipeline demo program (single core)")
         print("2) Run experiments (CPI / cache)")
@@ -262,7 +262,7 @@ def main_menu():
 
         # ---------------------------- OPTION 6 ----------------------------
         elif choice == "6":
-            print("\nExiting simulator. Goodbye <3")
+            print("\nExiting simulator. Goodbye.")
             break
 
         # ---------------------------- OPTION 7 ----------------------------
