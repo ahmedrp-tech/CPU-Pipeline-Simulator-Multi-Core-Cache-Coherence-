@@ -48,7 +48,7 @@ class Instruction:
 @dataclass
 class PerfStats:
     total_cycles: int = 0
-    committed_instructions: int = 0   # الاسم اللي باقي الملفات بتستخدمه
+    committed_instructions: int = 0   # the name the rest of the files use
     stall_cycles: int = 0
     bubbles_injected: int = 0
 
@@ -338,7 +338,7 @@ class PipelineCPU:
             instr: Instruction = self.if_id["instr"]
             timeline_entry["ID"] = instr.short()
 
-            # هل التعليمة دي فعلاً بتقرأ rs/rt؟
+            # does this instruction actually read rs/rt?
             needs_rs = instr.rs and instr.op not in ("STORE", "JMP", "HALT", "NOP")
             needs_rt = instr.rt and instr.op in ("ADD", "SUB", "BEQ")
 

@@ -105,7 +105,7 @@ class SimpleCPU:
         self.state.running = True
         print(f"Loaded {len(self.program)} instructions.")
 
-    # ========= helpers على الـ registers =========
+    # ========= helpers for the registers =========
 
     def get_reg(self, name: str) -> int:
         return self.state.registers[name.upper()]
@@ -123,7 +123,7 @@ class SimpleCPU:
         next_pc = self.state.PC + 1
 
         if op == "MOV":
-            # MOV R1, 10  أو MOV R1, R2
+            # MOV R1, 10  or MOV R1, R2
             dest = args[0]
             src = args[1]
             if src.upper().startswith("R"):

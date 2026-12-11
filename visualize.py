@@ -90,7 +90,7 @@ def plot_pipeline_graph(timeline):
     """
 
     if not timeline:
-        print("[plot_pipeline_graph] Timeline is empty – run the CPU first.")
+        print("[plot_pipeline_graph] Timeline is empty - run the CPU first.")
         return
 
     cycles = [row["cycle"] for row in timeline]

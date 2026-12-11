@@ -56,7 +56,7 @@ class MultiCoreSystem:
         
         self.core_tasks: List[Optional[CoreTask]] = [None] * num_cores
 
-        # Coherence manager (MSI) – optional
+        # Coherence manager (MSI) - optional
         self.enable_coherence = enable_coherence and use_cache
         self.coherence: Optional[CoherenceManagerMSI] = None
         if self.enable_coherence:
@@ -229,7 +229,7 @@ class MultiCoreSystem:
             f"Total bubbles (sum)          : {total_bubbles}",
         ]
 
-        # لو coherence شغال، ضيف summary بتاعة MSI
+        # if coherence is on, add the MSI summary
         if self.enable_coherence and self.coherence is not None:
             lines.append("")
             lines.append(self.coherence.summary())

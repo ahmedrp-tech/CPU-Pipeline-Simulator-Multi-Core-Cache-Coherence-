@@ -118,7 +118,7 @@ def run_pipeline_demo():
     cpu.load_program_from_string(program)
     cpu.run()
 
-    last_cpu = cpu  # عشان نستخدمه في export / plot
+    last_cpu = cpu  # keep it for export / plot
 
     print("\n=== Final CPU state ===")
     state.dump_registers()
@@ -127,7 +127,7 @@ def run_pipeline_demo():
 
 
 # ------------------------------------------------------
-# Option (7): multicore demo (text mode) مع shared memory + coherence
+# Option (7): multicore demo (text mode) with shared memory + coherence
 # ------------------------------------------------------
 def run_multicore_demo():
     print("\n=====================================")
@@ -136,14 +136,14 @@ def run_multicore_demo():
     print("  - Optional cache + MSI coherence")
     print("=====================================")
 
-    # عدد الكورز
+    # number of cores
     try:
         num = input("Enter number of cores [default=2]: ").strip()
         num_cores = int(num) if num else 2
     except ValueError:
         num_cores = 2
 
-    # كاش؟
+    # use cache?
     use_cache = input("Use cache? [y/N]: ").strip().lower() == "y"
     cache_cfg = None
     if use_cache:
@@ -154,7 +154,7 @@ def run_multicore_demo():
             write_allocate=True
         )
 
-    # MultiCoreSystem الجديد (بـ shared memory + MSI)
+    # the new MultiCoreSystem (with shared memory + MSI)
     system = MultiCoreSystem(
         num_cores=num_cores,
         use_cache=use_cache,
@@ -164,7 +164,7 @@ def run_multicore_demo():
         verbose=False,
     )
 
-    # تحميل برامج على الكور:
+    # load a program on each core:
     # Core 0: simple loop
     # Core 1: memory-heavy
     # Core 2: branch-heavy
@@ -174,14 +174,14 @@ def run_multicore_demo():
         system.load_program_on_core(1, PROGRAM_MEM_HEAVY, name="Memory-heavy")
     if num_cores >= 3:
         system.load_program_on_core(2, PROGRAM_BRANCH_HEAVY, name="Branch-heavy")
-    # باقي الكور (لو أكتر من 3) هنحطلها برضه simple loop
+    # remaining cores (more than 3) also get the simple loop
     for cid in range(3, num_cores):
         system.load_program_on_core(cid, PROGRAM_SIMPLE_LOOP, name=f"Simple loop (core {cid})")
 
     print("\nRunning all cores together...")
     system.run(max_cycles=500)
 
-    # عرض النتائج
+    # show the results
     print("\n=== FINAL REGISTERS FOR ALL CORES ===\n")
     for cid in range(num_cores):
         print(system.core_state_summary(cid))
@@ -190,7 +190,7 @@ def run_multicore_demo():
     print(system.global_performance_summary())
     print()
 
-    # جدول MSI لو coherence شغال
+    # MSI table when coherence is on
     print("=== Coherence MSI table (per core / per line) ===")
     system.print_coherence_table()
 
@@ -275,7 +275,7 @@ def main_menu():
 
         # ---------------------------- INVALID ----------------------------
         else:
-            print("\nInvalid choice. Please select a number from 1–8.")
+            print("\nInvalid choice. Please select a number from 1-8.")
 
 
 if __name__ == "__main__":

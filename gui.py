@@ -157,7 +157,7 @@ class DashboardGUI:
             if core_id < len(programs_per_core):
                 name, prog_text = programs_per_core[core_id]
             else:
-                name, prog_text = programs_per_core[0]  # الباقي Simple loop
+                name, prog_text = programs_per_core[0]  # the remaining cores run the simple loop
             system.load_program_on_core(core_id, prog_text)
 
         self.multi_system = system
@@ -304,7 +304,7 @@ class DashboardGUI:
         for idx, name in enumerate(reg_names):
             r = idx // 4
             c = idx % 4
-            # استخدم Frame عادي بدون bootstyle عشان كل الإصدارات تشتغل
+            # use a plain Frame without bootstyle so every version works
             card = tb.Frame(regs_frame, padding=6)
             card.grid(row=r, column=c, padx=4, pady=4, sticky="nsew")
             card.columnconfigure(0, weight=1)
@@ -334,7 +334,7 @@ class DashboardGUI:
 
         self.perf_cards = {}
         for idx, metric in enumerate(["Cycles", "CPI", "Stalls", "Bubbles"]):
-            # Frame عادي بدون bootstyle
+            # plain Frame without bootstyle
             card = tb.Frame(perf_frame, padding=6)
             card.grid(row=0, column=idx, padx=4, pady=2, sticky="ew")
             tb.Label(card, text=metric,
@@ -349,7 +349,7 @@ class DashboardGUI:
     # =========================
 
     def _on_mode_change(self):
-        # التطبيق الفعلي لما يدوس Apply / Reset
+        # what actually runs when Apply / Reset is pressed
         pass
 
     def _on_reset(self):
@@ -582,7 +582,7 @@ class DashboardGUI:
                     fill=fill
                 )
 
-                # نص جوه الخلية
+                # text inside the cell
                 label_text = str(value) if value not in (None, "", ".") else ""
                 self.timeline_canvas.create_text(
                     (x0_col + x1) / 2,
